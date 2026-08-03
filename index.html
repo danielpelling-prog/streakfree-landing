@@ -3,9 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StreakFree - The CRM Built for Service Businesses</title>
-    <meta name="description" content="StreakFree is the all-in-one CRM for window cleaners, car detailers, bin cleaners, plumbers, electricians and any service business. Smart scheduling, automatic payment matching, and customer management.">
-    
+    <title>StreakFree — Window Cleaning CRM & Round Management Software</title>
+    <meta name="description" content="StreakFree is the window cleaning CRM that runs your rounds for you. Smart scheduling, automatic payment matching, GoCardless & Stripe payments, route planning and customer management — built for window cleaners and service businesses.">
+    <meta name="keywords" content="window cleaning CRM, window cleaning software, round management software, window cleaner scheduling app, window cleaning business software, service business CRM">
+    <link rel="canonical" href="https://streakfree.app/">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://streakfree.app/">
+    <meta property="og:title" content="StreakFree — Window Cleaning CRM & Round Management Software">
+    <meta property="og:description" content="The window cleaning CRM that runs your rounds for you. Smart scheduling, automatic payment matching and customer management for window cleaners.">
+    <meta property="og:image" content="https://streakfree.app/promo-poster.jpg">
+    <meta property="og:site_name" content="StreakFree">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="StreakFree — Window Cleaning CRM & Round Management Software">
+    <meta name="twitter:description" content="The window cleaning CRM that runs your rounds for you. Smart scheduling, automatic payment matching and customer management for window cleaners.">
+    <meta name="twitter:image" content="https://streakfree.app/promo-poster.jpg">
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "StreakFree",
+      "url": "https://streakfree.app/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web, iOS, Android",
+      "description": "StreakFree is a window cleaning CRM and round management platform. Smart scheduling, automatic payment matching, GoCardless and Stripe payments, route optimisation, Facebook lead capture and full API access for window cleaners and service businesses.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GBP",
+        "description": "All new sign-ups get StreakFree free for 30 days with full access to the whole platform."
+      },
+      "audience": {
+        "@type": "Audience",
+        "audienceType": "Window cleaners and service businesses"
+      }
+    }
+    </script>
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="sf-logo.png">
@@ -1274,6 +1313,72 @@
             margin-bottom: 2rem;
         }
 
+        /* Waitlist form */
+        .hero-offer {
+            margin-top: 1.25rem;
+            color: var(--emerald-400);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .waitlist-form {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        .waitlist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .waitlist-grid input {
+            padding: 0.9rem 1.1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.06);
+            color: white;
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .waitlist-grid input::placeholder {
+            color: var(--zinc-500);
+        }
+
+        .waitlist-grid input:focus {
+            border-color: var(--emerald-500);
+            background: rgba(255,255,255,0.09);
+        }
+
+        .waitlist-submit {
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            justify-content: center;
+        }
+
+        .waitlist-submit:disabled {
+            opacity: 0.6;
+            cursor: wait;
+        }
+
+        .waitlist-message {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            min-height: 1.4em;
+        }
+
+        @media (max-width: 560px) {
+            .waitlist-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Footer */
         footer {
             padding: 3rem 2rem;
@@ -1400,8 +1505,8 @@
     <section class="hero">
         <div class="hero-container">
             <div class="hero-content">
-                <h1>The CRM that <span>gets out of your way</span></h1>
-                <p>Built for service businesses who'd rather be working than wrestling with software. Scheduling, customers, payments - all in one place.</p>
+                <h1>The window cleaning CRM that <span>gets out of your way</span></h1>
+                <p>Built for window cleaners and service businesses who'd rather be working than wrestling with software. Round scheduling, customers, payments - all in one place.</p>
                 
                 <div class="hero-badges">
                     <span class="badge"><i class="fas fa-check"></i> Smart Scheduling</span>
@@ -1413,13 +1518,14 @@
                 </div>
 
                 <div class="hero-cta">
-                    <a href="https://app.streakfree.app" class="btn-primary">
-                        Start Free Trial <i class="fas fa-arrow-right"></i>
+                    <a href="#waitlist" class="btn-primary">
+                        Join the Waitlist <i class="fas fa-arrow-right"></i>
                     </a>
                     <a href="#showcase" class="btn-secondary">
                         <i class="fas fa-play-circle"></i> See How It Works
                     </a>
                 </div>
+                <p class="hero-offer"><i class="fas fa-gift"></i> All new sign-ups get StreakFree free for 30 days — full access to the whole platform.</p>
             </div>
 
             <div class="hero-phones">
@@ -1568,6 +1674,14 @@
                 </div>
                 <h3>Facebook Leads Integration</h3>
                 <p>Connect your Facebook page and import leads directly into StreakFree. Never miss a potential customer from your ads or page enquiries.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>Full API Access</h3>
+                <p>Every account includes complete API access. Connect StreakFree to your website, automations or AI tools — even ask Claude about your business. <a href="api.html" style="color: var(--emerald-400);">View API docs →</a></p>
             </div>
 
             <div class="feature-card">
@@ -1737,16 +1851,62 @@
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta">
+    <!-- Waitlist Section -->
+    <section class="cta" id="waitlist">
         <div class="cta-content">
-            <h2>Ready to spend less time on admin?</h2>
-            <p>Join hundreds of service businesses who've switched to StreakFree. Set up takes minutes, not hours.</p>
-            <span class="btn-primary" style="opacity: 0.8; cursor: default;">
-                Coming Soon <i class="fas fa-clock"></i>
-            </span>
+            <h2>Join the waitlist</h2>
+            <p>All new sign-ups get StreakFree <strong style="color: var(--emerald-400);">free for 30 days</strong> — full access to the whole platform.</p>
+            <form id="waitlist-form" class="waitlist-form" data-testid="waitlist-form">
+                <div class="waitlist-grid">
+                    <input type="text" id="wl-name" placeholder="Your name" required data-testid="waitlist-name-input">
+                    <input type="tel" id="wl-mobile" placeholder="Mobile number" required data-testid="waitlist-mobile-input">
+                    <input type="email" id="wl-email" placeholder="Email address" required data-testid="waitlist-email-input">
+                    <input type="text" id="wl-business" placeholder="Company name" required data-testid="waitlist-business-input">
+                </div>
+                <button type="submit" class="btn-primary waitlist-submit" id="wl-submit" data-testid="waitlist-submit-button">
+                    Join the Waitlist <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            <p id="wl-message" class="waitlist-message" data-testid="waitlist-message"></p>
         </div>
     </section>
+
+    <script>
+        document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('wl-submit');
+            const msg = document.getElementById('wl-message');
+            btn.disabled = true;
+            btn.innerHTML = 'Joining... <i class="fas fa-spinner fa-spin"></i>';
+            msg.textContent = '';
+            try {
+                const res = await fetch('https://app.streakfree.app/api/public/waitlist', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('wl-name').value,
+                        mobile: document.getElementById('wl-mobile').value,
+                        email: document.getElementById('wl-email').value,
+                        business: document.getElementById('wl-business').value
+                    })
+                });
+                const data = await res.json();
+                if (res.ok) {
+                    msg.style.color = '#34d399';
+                    msg.textContent = data.message || "You're on the list!";
+                    if (data.status === 'joined') document.getElementById('waitlist-form').reset();
+                } else {
+                    msg.style.color = '#f87171';
+                    msg.textContent = data.detail || 'Something went wrong — please try again.';
+                }
+            } catch (err) {
+                msg.style.color = '#f87171';
+                msg.textContent = 'Could not reach the server — please try again shortly.';
+            }
+            btn.disabled = false;
+            btn.innerHTML = 'Join the Waitlist <i class="fas fa-arrow-right"></i>';
+        });
+    </script>
 
     <!-- Footer -->
     <footer>
