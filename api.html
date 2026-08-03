@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreakFree API — Developer Documentation</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root { --green:#10b981; --bg:#09090b; --card:#18181b; --border:#27272a; --text:#e4e4e7; --muted:#a1a1aa; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width:900px; margin:0 auto; padding:0 24px 80px; }
+  header { display:flex; align-items:center; gap:14px; padding:28px 0; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  header img { width:44px; height:44px; border-radius:12px; }
+  header .name { font-size:22px; font-weight:800; }
+  header .name span { color:var(--green); }
+  header a { margin-left:auto; color:var(--muted); text-decoration:none; font-size:14px; font-weight:600; }
+  h1 { font-size:42px; font-weight:900; letter-spacing:-1px; margin-bottom:12px; }
+  h1 span { color:var(--green); }
+  .lead { color:var(--muted); font-size:18px; margin-bottom:36px; }
+  h2 { font-size:24px; font-weight:800; margin:44px 0 14px; }
+  h3 { font-size:17px; font-weight:700; margin:26px 0 8px; }
+  p { color:var(--muted); font-size:15px; }
+  code { background:var(--card); border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; color:#6ee7b7; }
+  pre { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:20px; overflow-x:auto; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:13.5px; color:#d4d4d8; margin:14px 0; line-height:1.55; }
+  pre .c { color:#71717a; } pre .g { color:#6ee7b7; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px; }
+  th { text-align:left; color:var(--muted); font-weight:700; font-size:12.5px; text-transform:uppercase; letter-spacing:.05em; padding:10px 14px; border-bottom:1px solid var(--border); }
+  td { padding:12px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  .m { font-family:ui-monospace,Menlo,monospace; font-weight:800; font-size:12.5px; padding:4px 10px; border-radius:6px; white-space:nowrap; }
+  .get { background:rgba(16,185,129,.15); color:#34d399; }
+  .post { background:rgba(59,130,246,.15); color:#60a5fa; }
+  .put { background:rgba(251,191,36,.15); color:#fbbf24; }
+  .del { background:rgba(239,68,68,.15); color:#f87171; }
+  .path { font-family:ui-monospace,Menlo,monospace; font-size:13.5px; color:var(--text); }
+  .badge { display:inline-block; background:rgba(16,185,129,.12); border:1px solid rgba(16,185,129,.35); color:#34d399; font-size:12.5px; font-weight:700; padding:5px 14px; border-radius:999px; margin-bottom:18px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:24px; margin:16px 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media(max-width:700px){ .grid{grid-template-columns:1fr;} }
+  footer { border-top:1px solid var(--border); margin-top:60px; padding-top:24px; color:#52525b; font-size:13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="sf-logo.png" alt="StreakFree">
+    <div class="name">Streak<span>Free</span> API</div>
+    <a href="index.html">← streakfree.app</a>
+  </header>
+
+  <div class="badge">v1 · REST + MCP</div>
+  <h1>Your round. <span>Your data.</span> Your API.</h1>
+  <p class="lead">Full programmatic access to your customers, jobs and invoices. Connect Mailchimp, finance apps, spreadsheets, your website — or plug StreakFree straight into Claude AI. No lock-in, ever.</p>
+
+  <h2>Base URL</h2>
+  <pre>https://app.streakfree.app/api/v1</pre>
+
+  <h2>Authentication</h2>
+  <p>Create an API key inside StreakFree (<strong>Settings → API Keys</strong>), then send it with every request — either header works:</p>
+  <pre><span class="c"># Option 1 — Bearer token</span>
+Authorization: Bearer <span class="g">pp_live_xxxxxxxxxxxx</span>
+
+<span class="c"># Option 2 — X-API-Key header</span>
+X-API-Key: <span class="g">pp_live_xxxxxxxxxxxx</span></pre>
+  <p>Keys are scoped (<code>read</code> / <code>write</code>) and can be revoked at any time. Rate limits: 60 requests/minute, 10,000/day.</p>
+
+  <h2>Endpoints</h2>
+  <table>
+    <tr><th>Method</th><th>Path</th><th>Description</th></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/me</td><td>Your account &amp; key scopes</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/customers</td><td>List customers (search, pagination)</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/customers/{id}</td><td>One customer with full detail</td></tr>
+    <tr><td><span class="m post">POST</span></td><td class="path">/customers</td><td>Create a customer</td></tr>
+    <tr><td><span class="m put">PUT</span></td><td class="path">/customers/{id}</td><td>Update a customer</td></tr>
+    <tr><td><span class="m del">DELETE</span></td><td class="path">/customers/{id}</td><td>Delete a customer</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/jobs</td><td>List jobs (filter by date, status, customer)</td></tr>
+    <tr><td><span class="m post">POST</span></td><td class="path">/jobs</td><td>Book a job / appointment</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/invoices</td><td>List invoices (filter by status)</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/invoices/{id}</td><td>One invoice with line items</td></tr>
+    <tr><td><span class="m post">POST</span></td><td class="path">/customers/bulk-import</td><td>Bulk import customers</td></tr>
+    <tr><td><span class="m get">GET</span></td><td class="path">/docs</td><td>Machine-readable API reference (JSON)</td></tr>
+  </table>
+
+  <h2>Quick start</h2>
+  <pre><span class="c"># Who's on the round today?</span>
+curl "https://app.streakfree.app/api/v1/jobs?date=2026-08-03" \
+  -H "X-API-Key: pp_live_xxxxxxxxxxxx"
+
+<span class="c"># Add a customer</span>
+curl -X POST "https://app.streakfree.app/api/v1/customers" \
+  -H "X-API-Key: pp_live_xxxxxxxxxxxx" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Sarah Smith","address":"12 High Street, Brighton","frequency":"4 weeks","price":20}'</pre>
+
+  <h2>Claude AI connector (MCP)</h2>
+  <div class="card">
+    <p style="color:var(--text);font-weight:600;">Plug your whole business into Claude — no code needed.</p>
+    <p style="margin-top:8px;">StreakFree ships a native <strong>Model Context Protocol</strong> server. Create a connector key in <strong>Settings → Claude Connector</strong>, add the URL below in Claude's <em>Settings → Connectors</em>, and ask things like <em>"who owes me money?"</em>, <em>"what's tomorrow looking like?"</em> or <em>"book Mrs Smith in for Thursday"</em> (writes always ask you to confirm first).</p>
+    <pre style="margin-bottom:0;">https://app.streakfree.app/api/mcp/</pre>
+  </div>
+  <div class="grid">
+    <div class="card"><h3 style="margin-top:0;">Read tools</h3><p><code>search_customers</code> · <code>customer_next_visit</code> · <code>jobs_on_date</code> · <code>who_owes_me</code> · <code>business_summary</code></p></div>
+    <div class="card"><h3 style="margin-top:0;">Write tools <span style="color:#fbbf24;font-size:12px;">(confirm-first)</span></h3><p><code>add_customer</code> · <code>book_job</code> — Claude previews the change and only acts after you say yes.</p></div>
+  </div>
+
+  <h2>Webhooks &amp; more</h2>
+  <p>Facebook lead capture, email-to-customer ingestion and payment webhooks are available today. Zapier and Mailchimp recipes are on the roadmap — the REST API above already works with any tool that speaks HTTP.</p>
+
+  <footer>© StreakFree · Built for window cleaners · <a href="index.html" style="color:#71717a;">streakfree.app</a></footer>
+</div>
+</body>
+</html>
