@@ -37,7 +37,7 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "GBP",
-        "description": "All new sign-ups get StreakFree free for 30 days with full access to the whole platform."
+        "description": "StreakFree is 100% free until the end of 2026 with full access to the whole platform."
       },
       "audience": {
         "@type": "Audience",
@@ -92,9 +92,39 @@
         }
 
         /* Navigation */
+        .announce-bar {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 101;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: .6rem;
+            padding: 0 1rem;
+            text-align: center;
+            background: linear-gradient(90deg, #047857, #10b981 50%, #047857);
+            color: #fff;
+            font-size: .85rem;
+            font-weight: 600;
+        }
+        .announce-bar .announce-pill {
+            background: rgba(255,255,255,.22);
+            border-radius: 999px;
+            padding: .12rem .6rem;
+            font-size: .68rem;
+            font-weight: 800;
+            letter-spacing: .08em;
+            white-space: nowrap;
+        }
+        @media (max-width: 640px) {
+            .announce-bar { font-size: .72rem; gap: .4rem; }
+            .announce-extra { display: none; }
+        }
+
         nav {
             position: fixed;
-            top: 0;
+            top: 40px;
             left: 0;
             right: 0;
             z-index: 100;
@@ -1483,6 +1513,10 @@
 </head>
 <body>
     <!-- Navigation -->
+    <div class="announce-bar" data-testid="free-announcement-bar">
+        <span class="announce-pill">BIG NEWS</span>
+        <span>StreakFree is <strong>100% free until the end of 2026</strong><span class="announce-extra"> — early users help us shape development</span></span>
+    </div>
     <nav>
         <div class="nav-container">
             <a href="#" class="logo">
@@ -1525,7 +1559,7 @@
                         <i class="fas fa-play-circle"></i> See How It Works
                     </a>
                 </div>
-                <p class="hero-offer"><i class="fas fa-gift"></i> All new sign-ups get StreakFree free for 30 days — full access to the whole platform.</p>
+                <p class="hero-offer"><i class="fas fa-gift"></i> StreakFree is completely free until the end of 2026 — full access, no card required, while we build it with early users.</p>
             </div>
 
             <div class="hero-phones">
@@ -1893,7 +1927,7 @@
     <section class="cta" id="waitlist">
         <div class="cta-content">
             <h2>Join the waitlist</h2>
-            <p>All new sign-ups get StreakFree <strong style="color: var(--emerald-400);">free for 30 days</strong> — full access to the whole platform.</p>
+            <p>StreakFree is <strong style="color: var(--emerald-400);">100% free until the end of 2026</strong> — full access to the whole platform while you help us shape development.</p>
             <form id="waitlist-form" class="waitlist-form" data-testid="waitlist-form">
                 <div class="waitlist-grid">
                     <input type="text" id="wl-name" placeholder="Your name" required data-testid="waitlist-name-input">
