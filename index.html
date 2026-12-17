@@ -37,7 +37,7 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "GBP",
-        "description": "StreakFree is 100% free until the end of 2026 with full access to the whole platform."
+        "description": "StreakFree is 100% free during early access with full access to the whole platform."
       },
       "audience": {
         "@type": "Audience",
@@ -1515,7 +1515,7 @@
     <!-- Navigation -->
     <div class="announce-bar" data-testid="free-announcement-bar">
         <span class="announce-pill">BIG NEWS</span>
-        <span>StreakFree is <strong>100% free until the end of 2026</strong><span class="announce-extra"> — early users help us shape development</span></span>
+        <span>StreakFree is <strong>100% free during early access</strong><span class="announce-extra"> — early users help us shape development</span></span>
     </div>
     <nav>
         <div class="nav-container">
@@ -1552,14 +1552,14 @@
                 </div>
 
                 <div class="hero-cta">
-                    <a href="#waitlist" class="btn-primary">
-                        Join the Waitlist <i class="fas fa-arrow-right"></i>
+                    <a href="https://app.streakfree.app" class="btn-primary">
+                        Start Free <i class="fas fa-arrow-right"></i>
                     </a>
                     <a href="#showcase" class="btn-secondary">
                         <i class="fas fa-play-circle"></i> See How It Works
                     </a>
                 </div>
-                <p class="hero-offer"><i class="fas fa-gift"></i> StreakFree is completely free until the end of 2026 — full access, no card required, while we build it with early users.</p>
+                <p class="hero-offer"><i class="fas fa-gift"></i> StreakFree is completely free during early access — full access, no card required, while we build it with early users.</p>
             </div>
 
             <div class="hero-phones">
@@ -1683,7 +1683,7 @@
                     <i class="fas fa-calendar-check"></i>
                 </div>
                 <h3>Smart Scheduling</h3>
-                <p>Drag-and-drop scheduling with automatic route optimization. Set recurring jobs, manage frequency, and never double-book again.</p>
+                <p>Drag-and-drop scheduling with automatic route optimization. Set recurring jobs, manage frequency, and never double-book again. <a href="/window-cleaning-scheduling-software" style="color: var(--emerald-400);">How scheduling works →</a></p>
             </div>
 
             <div class="feature-card">
@@ -1707,7 +1707,7 @@
                     <i class="fas fa-wand-magic-sparkles"></i>
                 </div>
                 <h3>Auto Payment Matching</h3>
-                <p>Our AI learns your customers' payment patterns. Once you confirm a match, it remembers - future payments are matched automatically.</p>
+                <p>Our AI learns your customers' payment patterns. Once you confirm a match, it remembers - future payments are matched automatically. <a href="/automatic-payment-matching" style="color: var(--emerald-400);">How matching works →</a></p>
             </div>
 
             <div class="feature-card">
@@ -1923,62 +1923,15 @@
         </div>
     </section>
 
-    <!-- Waitlist Section -->
+    <!-- Sign-up CTA Section -->
     <section class="cta" id="waitlist">
         <div class="cta-content">
-            <h2>Join the waitlist</h2>
-            <p>StreakFree is <strong style="color: var(--emerald-400);">100% free until the end of 2026</strong> — full access to the whole platform while you help us shape development.</p>
-            <form id="waitlist-form" class="waitlist-form" data-testid="waitlist-form">
-                <div class="waitlist-grid">
-                    <input type="text" id="wl-name" placeholder="Your name" required data-testid="waitlist-name-input">
-                    <input type="tel" id="wl-mobile" placeholder="Mobile number" required data-testid="waitlist-mobile-input">
-                    <input type="email" id="wl-email" placeholder="Email address" required data-testid="waitlist-email-input">
-                    <input type="text" id="wl-business" placeholder="Company name" required data-testid="waitlist-business-input">
-                </div>
-                <button type="submit" class="btn-primary waitlist-submit" id="wl-submit" data-testid="waitlist-submit-button">
-                    Join the Waitlist <i class="fas fa-arrow-right"></i>
-                </button>
-            </form>
-            <p id="wl-message" class="waitlist-message" data-testid="waitlist-message"></p>
-        </div>
-    </section>
-
-    <script>
-        document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
-            e.preventDefault();
-            const btn = document.getElementById('wl-submit');
-            const msg = document.getElementById('wl-message');
-            btn.disabled = true;
-            btn.innerHTML = 'Joining... <i class="fas fa-spinner fa-spin"></i>';
-            msg.textContent = '';
-            try {
-                const res = await fetch('https://app.streakfree.app/api/public/waitlist', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: document.getElementById('wl-name').value,
-                        mobile: document.getElementById('wl-mobile').value,
-                        email: document.getElementById('wl-email').value,
-                        business: document.getElementById('wl-business').value
-                    })
-                });
-                const data = await res.json();
-                if (res.ok) {
-                    msg.style.color = '#34d399';
-                    msg.textContent = data.message || "You're on the list!";
-                    if (data.status === 'joined') document.getElementById('waitlist-form').reset();
-                } else {
-                    msg.style.color = '#f87171';
-                    msg.textContent = data.detail || 'Something went wrong — please try again.';
-                }
-            } catch (err) {
-                msg.style.color = '#f87171';
-                msg.textContent = 'Could not reach the server — please try again shortly.';
-            }
-            btn.disabled = false;
-            btn.innerHTML = 'Join the Waitlist <i class="fas fa-arrow-right"></i>';
-        });
-    </script>
+            <h2>Start free today</h2>
+            <p>StreakFree is <strong style="color: var(--emerald-400);">100% free during early access</strong> — full access to the whole platform while you help us shape development. No card required.</p>
+            <a href="https://app.streakfree.app" class="btn-primary" style="display:inline-flex;align-items:center;gap:10px;margin-top:24px;" data-testid="cta-start-free">
+                Start Free <i class="fas fa-arrow-right"></i>
+            </a>
+        </section>
 
     <!-- Footer -->
     <footer>
@@ -1988,7 +1941,7 @@
                 StreakFree
             </div>
             <div class="footer-text">
-                &copy; 2025 StreakFree. The CRM for service businesses.
+                &copy; 2026 StreakFree. The CRM for service businesses.
             </div>
         </div>
     </footer>
