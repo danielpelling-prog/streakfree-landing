@@ -43,6 +43,7 @@ a{color:var(--em)}
 .note{color:var(--z400);font-size:.85rem;margin-top:12px}
 footer{border-top:1px solid var(--z800);padding:28px 24px;text-align:center;color:var(--z400);font-size:.85rem}
 footer a{color:var(--z400)}
+.shot{width:100%;border-radius:14px;border:1px solid var(--z800);margin:8px 0 24px;display:block}
 </style>
 </head>
 <body>
@@ -70,11 +71,24 @@ footer a{color:var(--z400)}
 </ul>
 
 <h2>Owings that update themselves</h2>
+<img src="screenshot4_owings.jpg" alt="StreakFree owings screen showing outstanding customer balances for a window cleaning round" class="shot" loading="lazy">
 <p>Because the bank feed drives balances, your owings list is real. Open it and you see exactly who still owes, how much, which invoices it covers, and when you last chased them — so nobody gets nagged twice and nobody slips through.</p>
 <p>Chasing is built in too: send a payment request by text, email or WhatsApp with a secure pay link for the exact invoices you tick.</p>
 
 <h2>Cards and Direct Debit, same place</h2>
 <p>Prefer customers to pay automatically? StreakFree also takes card payments through Stripe and Direct Debit through GoCardless — collected after each clean and reconciled against the same customer balance, alongside the bank-transfer customers.</p>
+<p>Cash and cheque customers aren't left out either: record a payment on the doorstep in two taps and the balance updates like any other. Every payment — bank transfer, card, Direct Debit or cash — lands in one history per customer, with receipts sent automatically if you want them.</p>
+
+<h2>Is connecting my bank safe?</h2>
+<p>Yes. The connection runs through TrueLayer, an FCA-regulated Open Banking provider used by major accounting platforms. You sign in with your own bank — StreakFree never sees your credentials — and the access is <strong>read-only</strong>: it can see transactions, it can't move money. You can disconnect at any time from inside the app, and the connection renews on a schedule your bank controls.</p>
+
+<h2>What if a match is wrong?</h2>
+<p>Nothing is final. Every automatic match can be unmatched and reassigned, and matching only runs confidently — when a payment is ambiguous (two Smiths, round-number amount), it waits in a review list for a human decision instead of guessing. Your confirmations are what teach it, so the review list gets shorter every week.</p>
+
+<h2>Common questions</h2>
+<p><strong>Which banks work?</strong> All the major UK banks and most challengers — anywhere TrueLayer's Open Banking network reaches, which covers the accounts window cleaners actually use.</p>
+<p><strong>Does it handle one payment covering several cleans?</strong> Yes — a payment is matched to the customer and settles their outstanding invoices, oldest first, however many that covers.</p>
+<p><strong>I already use GoCardless — do I have to change anything?</strong> No. Connect your existing GoCardless account and collections carry on, now reconciled next to everything else.</p>
 
 <h2>Works with your schedule</h2>
 <p>Payments connect back to jobs: complete a clean in the <a href="/window-cleaning-scheduling-software">work planner</a>, invoice it, and the payment that follows closes the loop automatically. One system, from "due today" to "paid in full".</p>
